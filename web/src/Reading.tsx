@@ -2,6 +2,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { gsap, useGSAP } from "./lib/motion";
 import CountUp from "./components/CountUp/CountUp";
 import type { Level, Report } from "./engine";
+import { learnedCount, trained } from "./modelInfo";
 
 const VERDICT: Record<Level, { tag: string; title: string; sub: string }> = {
   low: {
@@ -28,6 +29,9 @@ const VERDICT: Record<Level, { tag: string; title: string; sub: string }> = {
 
 const STRENGTH_LABEL = { strong: "Strong", medium: "Medium", weak: "Weak" } as const;
 
+/** 25 -> "+2.5", -30 -> "−3.0" */
+const tenths = (t: number) => `${t < 0 ? "−" : "+"}${(Math.abs(t) / 10).toFixed(1)}`;
+
 interface Props {
   report: Report;
   run: number;
@@ -38,7 +42,9 @@ interface Props {
 export default function Reading({ report, run, linked, onLink }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [mathOpen, setMathOpen] = useState(false);
   const v = VERDICT[report.level];
+  const total = report.bias + report.findings.reduce((sum, f) => sum + f.weight, 0);
 
   useGSAP(
     () => {
@@ -47,7 +53,7 @@ export default function Reading({ report, run, linked, onLink }: Props) {
           .timeline({ defaults: { ease: "expo.out" } })
           .from(".verdict-copy > *", { y: 18, autoAlpha: 0, duration: 0.8, stagger: 0.06 })
           .from(".meter-fill", { scaleX: 0, duration: 1.3, ease: "power3.out" }, 0.05)
-          .from(".finding, .license, .next", { y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.06 }, 0.3);
+          .from(".finding, .math, .license, .next", { y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.06 }, 0.3);
       });
     },
     { scope: ref, dependencies: [run], revertOnUpdate: true },
@@ -124,6 +130,53 @@ export default function Reading({ report, run, linked, onLink }: Props) {
           })}
         </ol>
       )}
+
+      <div className={`math${mathOpen ? " is-open" : ""}`}>
+        <button type="button" className="math-toggle" aria-expanded={mathOpen} onClick={() => setMathOpen((o) => !o)}>
+          How this score was made
+          <span className="math-icon" aria-hidden="true" />
+        </button>
+        <div className="math-body" aria-hidden={!mathOpen}>
+          <div className="math-inner">
+            <table>
+              <tbody>
+                {report.findings.map((f) => (
+                  <tr key={f.id} className={`s-${f.strength}`}>
+                    <th scope="row">{f.title}</th>
+                    <td className="math-bar">
+                      <span style={{ "--w": f.weight / 25 } as CSSProperties} />
+                    </td>
+                    <td className="math-n">{tenths(f.weight)}</td>
+                  </tr>
+                ))}
+                <tr className="math-base">
+                  <th scope="row">Starting point</th>
+                  <td />
+                  <td className="math-n">{tenths(report.bias)}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td />
+                  <td className="math-n">{tenths(total)}</td>
+                </tr>
+              </tfoot>
+            </table>
+            <p className="math-note">
+              {report.findings.length === 0
+                ? "No warning signs matched, so the score is 0. "
+                : "Score = 100 ÷ (1 + e^−total), capped at 99, so a total of 0 gives 50. "}
+              Each sign counts once.{" "}
+              {!trained
+                ? "The weights were set by hand from DMW, DFA and 1343 Actionline warnings. They have not been learned from data yet."
+                : learnedCount < trained.weights.length
+                  ? `${learnedCount} general signs were learned from ${trained.n.toLocaleString()} real job ads. The other signs and the starting point come from DMW, DFA and 1343 Actionline warnings.`
+                  : `The weights were learned from ${trained.n.toLocaleString()} labeled job posts, starting from expert weights based on DMW, DFA and 1343 Actionline warnings.`}
+            </p>
+          </div>
+        </div>
+      </div>
 
       {report.licenses.length > 0 && (
         <div className="license">

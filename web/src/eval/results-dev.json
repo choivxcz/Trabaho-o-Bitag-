@@ -1,0 +1,24 @@
+{
+  "accuracy": 0.8571428571428571,
+  "dataset": "51 real Philippine cases and 61 official DMW job announcements",
+  "f1": 0.813953488372093,
+  "fn": 16,
+  "fp": 0,
+  "measured_at": 1796736433,
+  "n": 112,
+  "precision": 1.0,
+  "precision_ci": [
+    0.9010957324106112,
+    1.0
+  ],
+  "recall": 0.6862745098039216,
+  "recall_ci": [
+    0.5497274248374968,
+    0.7967249033221484
+  ],
+  "risky": 51,
+  "specificity": 1.0,
+  "threshold": 50,
+  "tn": 61,
+  "tp": 35
+}

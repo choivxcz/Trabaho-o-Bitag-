@@ -6,6 +6,7 @@ import { analyze, type Report } from "./engine";
 import { SAMPLES } from "./samples";
 import Highlighted from "./Highlighted";
 import Reading from "./Reading";
+import Model from "./Model";
 
 type Phase = "edit" | "scanning" | "read";
 
@@ -58,6 +59,14 @@ export default function App() {
           ease: "expo.out",
           stagger: 0.08,
           scrollTrigger: { trigger: ".vows", start: "top 85%", once: true },
+        });
+        gsap.from(".facts > div, .matrix-cell, .matrix figcaption", {
+          y: 20,
+          autoAlpha: 0,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.05,
+          scrollTrigger: { trigger: ".model-grid", start: "top 80%", once: true },
         });
       });
     },
@@ -296,6 +305,8 @@ export default function App() {
             </li>
           </ol>
         </section>
+
+        <Model />
       </main>
 
       <footer className="foot">

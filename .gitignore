@@ -3,3 +3,10 @@ engine/target/
 
 # Generated from engine/ by `npm run engine` (runs before dev and build)
 web/src/engine/wasm.gen.ts
+
+# Training data: rebuilt by eval/import-emscad.mjs; raw screenshots may hold private details
+eval/train.jsonl
+eval/test.jsonl
+eval/ph-test.jsonl
+eval/holdout-test.jsonl
+eval/raw/

@@ -911,6 +911,230 @@ a {
   color: var(--ink-2);
 }
 
+/* ——— Score breakdown drawer ——— */
+
+.math {
+  border-bottom: 1px solid var(--rule);
+}
+
+.math-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Plus that turns into a minus. */
+.math-icon {
+  position: relative;
+  width: 12px;
+  height: 12px;
+}
+
+.math-icon::before,
+.math-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+
+.math-icon::after {
+  transform: rotate(90deg);
+}
+
+.math.is-open .math-icon::after {
+  transform: rotate(0deg);
+}
+
+/* Height animates from 0 to auto via grid rows, no JS measuring. */
+.math-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+
+.math.is-open .math-body {
+  grid-template-rows: 1fr;
+}
+
+.math-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.math table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.math th {
+  padding: 7px 12px 7px 0;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.math-bar {
+  width: 32%;
+}
+
+.math-bar span {
+  display: block;
+  height: 5px;
+  background: var(--c);
+  transform: scaleX(var(--w));
+  transform-origin: left;
+  transition: transform 0.8s var(--ease) 0.15s;
+}
+
+.math:not(.is-open) .math-bar span {
+  transform: scaleX(0);
+}
+
+.math-n {
+  width: 4.5em;
+  padding-left: 12px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.math-base th,
+.math-base td {
+  border-top: 1px dashed var(--rule-strong);
+}
+
+.math tfoot th,
+.math tfoot td {
+  padding-top: 9px;
+  border-top: 1px solid var(--ink);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.math-note {
+  margin: 12px 0 18px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* ——— Model card + test scores ——— */
+
+.model {
+  margin: 0 0 clamp(72px, 10vw, 150px);
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.facts {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.scorecard {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.scorecard-head {
+  padding: 16px 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.scores {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.score-n {
+  font-family: var(--serif);
+  font-size: 56px;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.score-text {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.score-text strong {
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.score-text em {
+  font-style: normal;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.score-note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
 /* ——— Footer ——— */
 
 .foot {
@@ -947,6 +1171,7 @@ a {
 
   .hero-foot,
   .vows,
+  .model-grid,
   .foot {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -972,6 +1197,20 @@ a {
 
   .hotlines {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .score-row {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .score-n {
+    font-size: 44px;
   }
 
   .actions {

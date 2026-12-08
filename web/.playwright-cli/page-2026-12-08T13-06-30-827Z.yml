@@ -1,0 +1,93 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - link "Bitag? — top of page" [ref=f1e5] [cursor=pointer]:
+      - /url: "#top"
+      - text: Bitag?
+    - paragraph [ref=f1e6]: Runs on your device · 0 bytes sent
+    - button "Quick exit Esc Esc" [ref=f1e8] [cursor=pointer]:
+      - text: Quick exit
+      - generic [ref=f1e9]: Esc
+      - generic [ref=f1e10]: Esc
+  - main [ref=f1e11]:
+    - heading [level=1] [ref=f1e13]:
+      - generic "Trabaho," [ref=f1e15]:
+        - generic [ref=f1e16]:
+          - generic [aria-hidden] [ref=f1e18]: T
+          - generic [aria-hidden] [ref=f1e20]: r
+          - generic [aria-hidden] [ref=f1e22]: a
+          - generic [aria-hidden] [ref=f1e24]: b
+          - generic [aria-hidden] [ref=f1e26]: a
+          - generic [aria-hidden] [ref=f1e28]: h
+          - generic [aria-hidden] [ref=f1e30]: o
+          - generic [aria-hidden] [ref=f1e32]: ","
+      - generic "o bitag?" [ref=f1e34]:
+        - generic [aria-hidden] [ref=f1e37]: o
+        - generic [ref=f1e38]:
+          - generic [aria-hidden] [ref=f1e40]: b
+          - generic [aria-hidden] [ref=f1e42]: i
+          - generic [aria-hidden] [ref=f1e44]: t
+          - generic [aria-hidden] [ref=f1e46]: a
+          - generic [aria-hidden] [ref=f1e48]: g
+          - generic [aria-hidden] [ref=f1e50]: "?"
+    - region "Check a job offer" [ref=f1e52]:
+      - generic [ref=f1e53]:
+        - generic [ref=f1e54]:
+          - generic [ref=f1e55]: "01"
+          - heading "The offer" [level=2] [ref=f1e56]
+        - textbox "Job offer text" [ref=f1e58]:
+          - /placeholder: Paste the job post or chat message here…
+        - generic [ref=f1e59]:
+          - generic [ref=f1e60]:
+            - generic [ref=f1e61]: Try
+            - button "Chat-recruiter offer" [ref=f1e62] [cursor=pointer]
+            - button "Agency job post" [ref=f1e63] [cursor=pointer]
+          - generic [ref=f1e64]:
+            - generic [ref=f1e65]: Ctrl + Enter
+            - button "Check offer" [disabled] [ref=f1e68]:
+              - text: Check offer
+              - generic [aria-hidden] [ref=f1e69]: →
+      - generic [ref=f1e70]:
+        - generic [ref=f1e71]:
+          - generic [ref=f1e72]: "02"
+          - heading "The reading" [level=2] [ref=f1e73]
+        - generic [ref=f1e74]:
+          - paragraph [ref=f1e75]: What it looks for
+          - list [ref=f1e76]:
+            - listitem [ref=f1e77]: Being told to leave as a tourist
+            - listitem [ref=f1e78]: Ways around DMW or immigration
+            - listitem [ref=f1e79]: Destinations with scam compounds
+            - listitem [ref=f1e80]: Someone keeping your passport
+            - listitem [ref=f1e81]: Requests to keep it secret
+            - listitem [ref=f1e82]: Fees before you fly
+            - listitem [ref=f1e83]: Pay that is too good to be true
+            - listitem [ref=f1e84]: No DMW license number
+          - paragraph [ref=f1e85]: Each sign comes from public warnings by DMW, DFA and the 1343 Actionline.
+    - region "Your text stays yours." [ref=f1e86]:
+      - heading [level=2] [ref=f1e87]:
+        - text: Your text stays
+        - emphasis [ref=f1e88]: yours.
+      - list [ref=f1e89]
+    - region "How much to trust it." [ref=f1e90]:
+      - heading [level=2] [ref=f1e91]:
+        - text: How much to
+        - emphasis [ref=f1e92]: trust it.
+      - figure "41% of real traps caught (likely 22–64%) 100% of flags were real traps (likely 65–100%) \"Flagged\" means a score of 50 or more (High or Severe). Ranges are 95% confidence intervals. This test set is small, so treat these numbers as rough." [ref=f1e95]:
+        - table "Confusion matrix" [ref=f1e96]:
+          - row [ref=f1e97]:
+            - columnheader [ref=f1e98]
+            - columnheader "Flagged" [ref=f1e99]
+            - columnheader "Passed" [ref=f1e100]
+          - row [ref=f1e101]:
+            - rowheader "Was a trap" [ref=f1e102]
+          - row [ref=f1e103]:
+            - rowheader "Was a real job" [ref=f1e104]
+  - contentinfo [ref=f1e105]:
+    - paragraph [ref=f1e106]: Bitag? is a warning tool, not legal advice. A low score does not prove an offer is safe, and a high score does not prove a crime.
+    - paragraph [ref=f1e107]:
+      - text: Need help now? Call the Actionline Against Human Trafficking at
+      - link "1343" [ref=f1e108] [cursor=pointer]:
+        - /url: tel:1343
+      - text: or the DMW hotline at
+      - link "1348" [ref=f1e109] [cursor=pointer]:
+        - /url: tel:1348
+      - text: ", any time."

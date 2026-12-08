@@ -1,0 +1,24 @@
+{
+  "accuracy": 0.68,
+  "dataset": "41 real Philippine cases from Bureau of Immigration reports (Nov 2025 to Dec 2026) and 9 official DMW job announcements, all collected after the rules were locked",
+  "f1": 0.7575757575757575,
+  "fn": 16,
+  "fp": 0,
+  "measured_at": 1796736417,
+  "n": 50,
+  "precision": 1.0,
+  "precision_ci": [
+    0.8668035060468212,
+    1.0
+  ],
+  "recall": 0.6097560975609756,
+  "recall_ci": [
+    0.45726583898692563,
+    0.7434406478467288
+  ],
+  "risky": 41,
+  "specificity": 1.0,
+  "threshold": 50,
+  "tn": 9,
+  "tp": 25
+}

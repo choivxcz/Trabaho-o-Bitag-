@@ -1,0 +1,24 @@
+{
+  "accuracy": 0.9457290273265813,
+  "dataset": "EMSCAD: real job ads from a US job board, 2012–2014 (University of the Aegean)",
+  "f1": 0.0273972602739726,
+  "fn": 252,
+  "fp": 32,
+  "measured_at": 1796736209,
+  "n": 5233,
+  "precision": 0.1111111111111111,
+  "precision_ci": [
+    0.044065689087418335,
+    0.25315129015036325
+  ],
+  "recall": 0.015625,
+  "recall_ci": [
+    0.006092499659462421,
+    0.039479879820959504
+  ],
+  "risky": 256,
+  "specificity": 0.9935704239501708,
+  "threshold": 50,
+  "tn": 4945,
+  "tp": 4
+}

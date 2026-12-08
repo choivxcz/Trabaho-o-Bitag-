@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "engine": "cargo build --manifest-path ../engine/Cargo.toml --release --target wasm32-unknown-unknown && node scripts/embed-wasm.mjs",
     "predev": "npm run engine",
-    "prebuild": "npm run engine"
+    "prebuild": "npm run engine",
+    "eval": "cargo run --manifest-path ../engine/Cargo.toml --example evaluate",
+    "eval:ph": "node -e \"const f=require('fs');f.writeFileSync('../eval/holdout-test.jsonl',['holdout2-risky.jsonl','holdout2-safe.jsonl'].map(x=>f.readFileSync('../eval/'+x,'utf8')).join(''))\" && cargo run --manifest-path ../engine/Cargo.toml --example evaluate -- ../eval/holdout-test.jsonl src/eval/results-ph.json \"41 real Philippine cases from Bureau of Immigration reports (Nov 2025 to Dec 2026) and 9 official DMW job announcements, all collected after the rules were locked\"",
+    "train": "cargo run --manifest-path ../engine/Cargo.toml --example train",
+    "eval:dev": "node -e \"const f=require('fs');f.writeFileSync('../eval/ph-test.jsonl',['ph-risky.jsonl','holdout-risky.jsonl','ph-safe.jsonl','holdout-safe.jsonl'].map(x=>f.readFileSync('../eval/'+x,'utf8')).join(''))\" && cargo run --manifest-path ../engine/Cargo.toml --example evaluate -- ../eval/ph-test.jsonl src/eval/results-dev.json \"51 real Philippine cases and 61 official DMW job announcements\""
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

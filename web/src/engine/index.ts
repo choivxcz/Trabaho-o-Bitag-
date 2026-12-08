@@ -3,8 +3,9 @@ import wasmBase64 from "./wasm.gen";
 export type Level = "low" | "caution" | "high" | "severe";
 export interface Hit { start: number; end: number; text: string }
 export type Strength = "strong" | "medium" | "weak";
-export interface Finding { id: string; title: string; why: string; strength: Strength; hits: Hit[] }
-export interface Report { score: number; level: Level; abroad: boolean; findings: Finding[]; licenses: string[] }
+/** `weight` and `bias` are in tenths (25 = 2.5); score = 100 / (1 + e^-(bias + Σweight)), capped at 99. */
+export interface Finding { id: string; title: string; why: string; strength: Strength; weight: number; hits: Hit[] }
+export interface Report { score: number; level: Level; abroad: boolean; bias: number; findings: Finding[]; licenses: string[] }
 
 interface Exports {
   memory: WebAssembly.Memory;

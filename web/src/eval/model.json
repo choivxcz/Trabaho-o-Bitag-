@@ -1,0 +1,131 @@
+{
+  "bias": {
+    "fitted": -0.4277514137164973,
+    "frozen": true,
+    "learned": -3.0,
+    "prior": -3.0
+  },
+  "dataset": "EMSCAD: real job ads from a US job board, 2012–2014 (University of the Aegean)",
+  "n": 12211,
+  "prior_strength": 3.0,
+  "risky": 597,
+  "safe": 11614,
+  "trained_at": 1796736199,
+  "url": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction",
+  "weights": [
+    {
+      "frozen": true,
+      "id": "tourist_visa",
+      "learned": 2.5,
+      "prior": 2.5
+    },
+    {
+      "frozen": true,
+      "id": "bypass",
+      "learned": 2.5,
+      "prior": 2.5
+    },
+    {
+      "frozen": true,
+      "id": "destination",
+      "learned": 2.200000047683716,
+      "prior": 2.200000047683716
+    },
+    {
+      "frozen": true,
+      "id": "conflict_zone",
+      "learned": 2.200000047683716,
+      "prior": 2.200000047683716
+    },
+    {
+      "frozen": true,
+      "id": "no_agency",
+      "learned": 1.2000000476837158,
+      "prior": 1.2000000476837158
+    },
+    {
+      "frozen": true,
+      "id": "impersonation",
+      "learned": 1.5,
+      "prior": 1.5
+    },
+    {
+      "frozen": true,
+      "id": "passport_hold",
+      "learned": 2.200000047683716,
+      "prior": 2.200000047683716
+    },
+    {
+      "frozen": true,
+      "id": "backdoor_route",
+      "learned": 1.600000023841858,
+      "prior": 1.600000023841858
+    },
+    {
+      "frozen": true,
+      "id": "secrecy",
+      "learned": 1.7999999523162842,
+      "prior": 1.7999999523162842
+    },
+    {
+      "frozen": false,
+      "id": "scam_work",
+      "learned": 0.5136293960177999,
+      "prior": 0.8999999761581421
+    },
+    {
+      "frozen": false,
+      "id": "free_everything",
+      "learned": 0.7686972441327381,
+      "prior": 1.0
+    },
+    {
+      "frozen": true,
+      "id": "fees",
+      "learned": 1.600000023841858,
+      "prior": 1.600000023841858
+    },
+    {
+      "frozen": false,
+      "id": "urgency",
+      "learned": 0.5359889819752438,
+      "prior": 0.800000011920929
+    },
+    {
+      "frozen": true,
+      "id": "passport_send",
+      "learned": 0.800000011920929,
+      "prior": 0.800000011920929
+    },
+    {
+      "frozen": true,
+      "id": "off_platform",
+      "learned": 0.6000000238418579,
+      "prior": 0.6000000238418579
+    },
+    {
+      "frozen": false,
+      "id": "no_experience",
+      "learned": 1.6451773984524491,
+      "prior": 0.5
+    },
+    {
+      "frozen": false,
+      "id": "high_pay",
+      "learned": 0.7247941812903039,
+      "prior": 0.6000000238418579
+    },
+    {
+      "frozen": false,
+      "id": "too_good",
+      "learned": 1.0253695454458898,
+      "prior": 1.2000000476837158
+    },
+    {
+      "frozen": true,
+      "id": "no_license",
+      "learned": 0.800000011920929,
+      "prior": 0.800000011920929
+    }
+  ]
+}
