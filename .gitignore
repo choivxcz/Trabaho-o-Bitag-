@@ -1,0 +1,5 @@
+# Rust build output
+engine/target/
+
+# Generated from engine/ by `npm run engine` (runs before dev and build)
+web/src/engine/wasm.gen.ts
